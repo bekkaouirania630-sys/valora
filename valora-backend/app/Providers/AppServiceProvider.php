@@ -4,6 +4,12 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 
+// Models
+use App\Models\DemandeService;
+
+// Observers
+use App\Observers\DemandeServiceObserver;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -11,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Ici tu peux enregistrer d'autres services si nécessaire
     }
 
     /**
@@ -19,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Observer pour DemandeService
+        DemandeService::observe(DemandeServiceObserver::class);
     }
 }

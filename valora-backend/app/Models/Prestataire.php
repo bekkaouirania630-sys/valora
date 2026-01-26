@@ -18,6 +18,14 @@ class Prestataire extends Model {
         return $this->belongsTo(User::class);
     }
 
+    public function categories() {
+        return $this->belongsToMany(CategoryService::class, 'category_service_prestataire');
+    }
+
+    public function badges() {
+        return $this->belongsToMany(Badge::class, 'badge_prestataire'); // Assuming pivot exists or will be created? Wait, requirement said N-N badges. 
+    }
+
     public function offres() {
         return $this->hasMany(OffreService::class);
     }
