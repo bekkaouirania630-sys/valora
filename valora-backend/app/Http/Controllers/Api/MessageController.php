@@ -25,7 +25,7 @@ class MessageController extends Controller
         $msg = Message::create([
             'sender_id'=> Auth::id(),
             'receiver_id'=> $request->receiver_id,
-            'message'=> $request->message,
+            'contenu'=> $request->message,
         ]);
 
         return response()->json($msg,201);
