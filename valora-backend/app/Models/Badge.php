@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class Badge extends Model {
     use HasFactory;
 
-    protected $fillable = ['prestataire_id','nom','description'];
+    protected $fillable = ['nom','description','image'];
 
-    public function prestataire() {
-        return $this->belongsTo(Prestataire::class);
+    public function prestataires() {
+        return $this->belongsToMany(PrestataireProfile::class, 'badge_prestataire', 'badge_id', 'prestataire_id');
     }
 }

@@ -71,4 +71,41 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
         return response()->json(['message'=>'Déconnexion réussie.']);
     }
+
+    // Mise à jour du profil
+    public function updateProfile(Request $request)
+    {
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'name' => 'sometimes|string|max:255',
+            'email' => 'sometimes|email|unique:users,email,' . $user->id,
+            'password' => 'sometimes|string|min:6|confirmed',
+        ]);
+
+        if (isset($validated['password'])) {
+            $validated['password'] = Hash::make($validated['password']);
+        }
+
+        $user->update($validated);
+
+        return response()->json([
+            'message' => 'Profil mis à jour avec succès.',
+            'user' => $user
+        ]);
+    }
+
+    // Suppression du compte
+    public function destroyAccount(Request $request)
+    {
+        $user = $request->user();
+
+        // Supprimer les tokens
+        $user->tokens()->delete();
+
+        // Supprimer l'utilisateur
+        $user->delete();
+
+        return response()->json(['message' => 'Compte supprimé avec succès.']);
+    }
 }

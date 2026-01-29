@@ -9,6 +9,9 @@ use App\Models\OffreService;
 use App\Models\JobHistory;
 use App\Services\BadgeService;
 use Illuminate\Support\Facades\Auth;
+use App\Notifications\ServiceAcceptedNotification;
+use App\Notifications\ServiceRefusedNotification;
+use App\Notifications\ServiceCompletedNotification;
 
 class ServiceRequestController extends Controller
 {
@@ -99,6 +102,9 @@ class ServiceRequestController extends Controller
 
             // Attribution automatique des badges
             $this->badgeService->checkAndAwardBadges($offre->prestataire);
+
+            // Notify Client
+            $demande->client->user->notify(new ServiceCompletedNotification($demande));
         }
 
         return response()->json($demande);
@@ -107,10 +113,9 @@ class ServiceRequestController extends Controller
     // Supprimer une demande
     public function destroy($id)
     {
+        // ... (unchanged)
         $demande = DemandeService::findOrFail($id);
-
-        $this->authorize('delete', $demande); // Policy
-
+        $this->authorize('delete', $demande);
         $demande->delete();
         return response()->json(['message' => 'Demande supprimée']);
     }
@@ -122,6 +127,9 @@ class ServiceRequestController extends Controller
         $this->authorize('accept', $demande); // Policy
 
         $demande->update(['status' => 'acceptee']);
+        
+        $demande->client->user->notify(new ServiceAcceptedNotification($demande));
+        
         return response()->json(['message' => 'Demande acceptée', 'demande' => $demande]);
     }
 
@@ -132,6 +140,9 @@ class ServiceRequestController extends Controller
         $this->authorize('refuse', $demande); // Policy
 
         $demande->update(['status' => 'refusee']);
+
+        $demande->client->user->notify(new ServiceRefusedNotification($demande));
+
         return response()->json(['message' => 'Demande refusée', 'demande' => $demande]);
     }
 }

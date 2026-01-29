@@ -6,9 +6,9 @@ use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvid
 use Illuminate\Support\Facades\Gate;
 
 // Import des modèles
-use App\Models\ServiceOffer;
-use App\Models\ServiceRequest;
-use App\Models\Review;
+use App\Models\OffreService;
+use App\Models\DemandeService;
+use App\Models\Evaluation;
 use App\Models\User;
 
 // Import des policies
@@ -25,9 +25,9 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        ServiceOffer::class => ServiceOfferPolicy::class,
-        ServiceRequest::class => ServiceRequestPolicy::class,
-        Review::class => ReviewPolicy::class,
+        OffreService::class => ServiceOfferPolicy::class,
+        DemandeService::class => ServiceRequestPolicy::class,
+        Evaluation::class => ReviewPolicy::class,
         User::class => UserPolicy::class,
     ];
 

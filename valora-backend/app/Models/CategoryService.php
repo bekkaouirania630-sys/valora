@@ -13,6 +13,6 @@ class CategoryService extends Model
 
     public function prestataires()
     {
-        return $this->belongsToMany(Prestataire::class, 'category_service_prestataire');
+        return $this->belongsToMany(PrestataireProfile::class, 'category_service_prestataire', 'category_service_id', 'prestataire_id');
     }
 }

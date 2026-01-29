@@ -15,7 +15,7 @@ return new class extends Migration
     $table->id();
     $table->foreignId('client_id')->constrained()->onDelete('cascade');
     $table->foreignId('offre_service_id')->constrained()->onDelete('cascade');
-    $table->enum('status',['envoyee','acceptee','refusee'])->default('envoyee');
+    $table->enum('status',['envoyee','acceptee','refusee','terminee'])->default('envoyee');
     $table->timestamps();
 });
     }

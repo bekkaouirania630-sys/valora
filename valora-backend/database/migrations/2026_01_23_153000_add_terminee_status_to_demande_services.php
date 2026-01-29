@@ -12,6 +12,9 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (DB::getDriverName() === 'sqlite') {
+            return;
+        }
         // For MySQL, modifying ENUM is done via raw statement usually or change() if doctrine/dbal is present.
         // Assuming MySQL.
         DB::statement("ALTER TABLE demande_services CHANGE COLUMN status status ENUM('envoyee', 'acceptee', 'refusee', 'terminée') NOT NULL DEFAULT 'envoyee'");
@@ -22,6 +25,9 @@ return new class extends Migration
      */
     public function down(): void
     {
+         if (DB::getDriverName() === 'sqlite') {
+            return;
+         }
          DB::statement("ALTER TABLE demande_services CHANGE COLUMN status status ENUM('envoyee', 'acceptee', 'refusee') NOT NULL DEFAULT 'envoyee'");
     }
 };

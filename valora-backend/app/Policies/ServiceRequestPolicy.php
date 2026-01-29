@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\ServiceRequest;
+use App\Models\DemandeService;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
@@ -10,31 +10,32 @@ class ServiceRequestPolicy
 {
     use HandlesAuthorization;
 
-    public function view(User $user, ServiceRequest $request)
+    public function view(User $user, DemandeService $request)
     {
-        return $user->id === $request->provider_id
-            || $user->id === $request->offer->client_id
+        return ($user->prestataire && $user->prestataire->id === $request->offreService->prestataire_id)
+            || ($user->client && $user->client->id === $request->client_id)
             || $user->role === 'admin';
     }
 
-    public function update(User $user, ServiceRequest $request)
+    public function update(User $user, DemandeService $request)
     {
-        // seulement le prestataire ou l'admin peut changer le status
-        return $user->id === $request->provider_id || $user->role === 'admin';
+        return ($user->prestataire && $user->prestataire->id === $request->offreService->prestataire_id) 
+            || $user->role === 'admin';
     }
 
-    public function delete(User $user, ServiceRequest $request)
+    public function delete(User $user, DemandeService $request)
     {
-        return $user->id === $request->offer->client_id || $user->role === 'admin';
+        return ($user->client && $user->client->id === $request->client_id) 
+            || $user->role === 'admin';
     }
 
-    public function accept(User $user, ServiceRequest $request)
+    public function accept(User $user, DemandeService $request)
     {
-        return $user->id === $request->provider_id;
+        return $user->prestataire && $user->prestataire->id === $request->offreService->prestataire_id;
     }
 
-    public function refuse(User $user, ServiceRequest $request)
+    public function refuse(User $user, DemandeService $request)
     {
-        return $user->id === $request->provider_id;
+        return $user->prestataire && $user->prestataire->id === $request->offreService->prestataire_id;
     }
 }

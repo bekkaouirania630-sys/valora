@@ -5,8 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Clients extends Model {
+class ClientProfile extends Model {
     use HasFactory;
+
+    protected $table = 'clients'; // Explicitly set table since model name doesn't match 'clients' automatically (ClientProfile -> client_profiles)
 
     protected $fillable = ['user_id','type_client'];
 

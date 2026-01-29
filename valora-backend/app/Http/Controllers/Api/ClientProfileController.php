@@ -12,6 +12,7 @@ class ClientProfileController extends Controller
     // Liste des profils clients (admin ou filtrage selon besoin)
     public function index()
     {
+        $this->authorize('viewAny', ClientProfile::class);
         $clients = ClientProfile::with('user')->get();
         return response()->json($clients);
     }
@@ -19,13 +20,19 @@ class ClientProfileController extends Controller
     // Créer un profil client
     public function store(Request $request)
     {
+        $this->authorize('create', ClientProfile::class);
+
         $request->validate([
             'type'=> 'required|in:particulier,professionnel',
         ]);
 
+        if (ClientProfile::where('user_id', Auth::id())->exists()) {
+             return response()->json(['message' => 'Profil déjà existant.'], 409);
+        }
+
         $profile = ClientProfile::create([
             'user_id'=> Auth::id(),
-            'type'=> $request->type,
+            'type_client'=> $request->type,
         ]);
 
         return response()->json($profile,201);
@@ -35,6 +42,7 @@ class ClientProfileController extends Controller
     public function show($id)
     {
         $profile = ClientProfile::with('user')->findOrFail($id);
+        $this->authorize('view', $profile);
         return response()->json($profile);
     }
 
@@ -42,7 +50,13 @@ class ClientProfileController extends Controller
     public function update(Request $request, $id)
     {
         $profile = ClientProfile::findOrFail($id);
-        $profile->update($request->only('type'));
+        $this->authorize('update', $profile);
+
+        if ($request->has('type')) {
+             $request->validate(['type'=> 'in:particulier,professionnel']);
+             $profile->update(['type_client' => $request->type]);
+        }
+        
         return response()->json($profile);
     }
 
@@ -50,6 +64,7 @@ class ClientProfileController extends Controller
     public function destroy($id)
     {
         $profile = ClientProfile::findOrFail($id);
+        $this->authorize('delete', $profile);
         $profile->delete();
         return response()->json(['message'=>'Profil client supprimé.']);
     }

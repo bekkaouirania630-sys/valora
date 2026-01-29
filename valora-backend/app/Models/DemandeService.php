@@ -11,11 +11,11 @@ class DemandeService extends Model {
     protected $fillable = ['client_id','offre_service_id','status'];
 
     public function client() {
-        return $this->belongsTo(Client::class);
+        return $this->belongsTo(ClientProfile::class, 'client_id');
     }
 
     public function offreService() {
-        return $this->belongsTo(OffreService::class);
+        return $this->belongsTo(OffreService::class, 'offre_service_id');
     }
 }
 

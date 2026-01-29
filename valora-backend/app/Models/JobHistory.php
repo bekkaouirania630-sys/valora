@@ -13,12 +13,12 @@ class JobHistory extends Model
 
     public function client()
     {
-        return $this->belongsTo(Client::class);
+        return $this->belongsTo(ClientProfile::class);
     }
 
     public function prestataire()
     {
-        return $this->belongsTo(Prestataire::class);
+        return $this->belongsTo(PrestataireProfile::class);
     }
 
     public function demandeService()

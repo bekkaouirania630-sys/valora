@@ -8,10 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class OffreService extends Model {
     use HasFactory;
 
-    protected $fillable = ['prestataire_id','titre','description','status'];
+    protected $fillable = ['prestataire_id','titre','description','status', 'category_id'];
 
     public function prestataire() {
-        return $this->belongsTo(Prestataire::class);
+        return $this->belongsTo(PrestataireProfile::class, 'prestataire_id');
+    }
+
+    public function category() {
+        return $this->belongsTo(CategoryService::class, 'category_id');
     }
 
     public function demandes() {
